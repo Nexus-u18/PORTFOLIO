@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--ac);color:var(--bg)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 h1,h2,h3{font-weight:800;line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .08em;margin:0 -.1em}
 .wi{display:inline-block;will-change:transform}
 .lbl{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500}
 section{padding:clamp(80px,12vw,180px) var(--pad);position:relative}
@@ -317,7 +317,7 @@ nav{padding-top:12px;padding-bottom:12px}
 <style>
 #hero{position:relative}
 #idc{--w:min(240px,26vh);position:absolute;top:0;bottom:0;right:3%;width:calc(var(--w)*1.9);pointer-events:none;z-index:5}
-#idc canvas{position:absolute;inset:0;width:100%;height:100%}
+#idc canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent 55px,#000 95px);mask-image:linear-gradient(transparent 55px,#000 95px)}
 #idc .c{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:2/3;container-type:inline-size;transform-origin:50% 0;pointer-events:auto;cursor:grab;touch-action:none;user-select:none}
 #idc .f{position:absolute;inset:0;transform-style:preserve-3d}
 #idc .s{position:absolute;inset:0;overflow:hidden;border-radius:6cqw;background:#e8dfcc;color:#8d7347;backface-visibility:hidden;box-shadow:0 18px 40px -12px #000}
