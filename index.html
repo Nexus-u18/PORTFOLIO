@@ -1868,7 +1868,16 @@ paint(root.classList.contains("dark"));
 (function(){
 var LEN=.088,PITCH=330,ac,last=0;
 /* light haptic: a tick that fades with the falling note (Android/Chrome; iOS Safari has no vibration API) */
-function buzz(){try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&!matchMedia("(prefers-reduced-motion:reduce)").matches)navigator.vibrate([9,26,5])}catch(e){}}
+var tk;
+function buzz(){
+ try{
+  if(navigator.vibrate){navigator.vibrate([16,24,8]);return}
+  /* iOS Safari 17.4+ has no vibrate(); a hidden switch checkbox gives a native tick when toggled from a touch */
+  if(!tk){tk=document.createElement("label");tk.setAttribute("aria-hidden","true");tk.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+   var c=document.createElement("input");c.type="checkbox";c.setAttribute("switch","");c.tabIndex=-1;tk.appendChild(c);document.body.appendChild(tk)}
+  tk.click()
+ }catch(e){}
+}
 window.buzz=buzz;
 function hush(haptic){
  var now=performance.now();if(now-last<60)return;last=now;if(haptic===true)buzz();
