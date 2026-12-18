@@ -115,7 +115,7 @@ nav ul{display:flex;gap:34px;list-style:none;font-size:.9rem}
 .ac em{font-style:normal;color:var(--ac)}
 
 /* contact */
-#contact{background:var(--fg);color:var(--bg);padding-bottom:30px}
+#contact{background:var(--fg);color:var(--bg);padding-bottom:clamp(60px,8vw,110px)}
 #contact .lbl{color:#666}
 #contact h2{font-size:clamp(3.4rem,13vw,14rem)}
 /* From Uiverse.io by anniekoop - https://uiverse.io/anniekoop/nasty-impala-89
@@ -123,8 +123,12 @@ nav ul{display:flex;gap:34px;list-style:none;font-size:.9rem}
 .uv-email{max-width:190px;padding:.875rem;font-family:inherit;font-size:1rem;background:#fff;color:#000;color-scheme:light;border:1.5px solid #000;border-radius:.5rem;box-shadow:2.5px 3px 0 #000;outline:none;transition:ease .25s}
 .uv-email:focus{box-shadow:5.5px 7px 0 black}
 .cf{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
-.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(60px,9vw,130px);padding-top:22px;border-top:1px solid rgba(0,0,0,.2);font-size:.9rem;align-items:center}
+/* feedback comes first, at the end of the white contact section; the footer follows as a full-width black band (white in light mode, where contact is black) */
+.fbk{margin-top:clamp(60px,9vw,130px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(0,0,0,.2);display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap}
+.fbk p{font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:700;max-width:20ch}
+.ft{font-family:"Inter",system-ui,sans-serif;font-weight:300;background:var(--bg);color:var(--fg);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding:clamp(28px,4vw,44px) var(--pad);padding-bottom:calc(clamp(28px,4vw,44px) + env(safe-area-inset-bottom,0px));font-size:.9rem;position:relative}
 .ft .soc{gap:26px}
+@media(max-width:600px){.fbk .uv-btn{width:100%}.ft{justify-content:center;text-align:center}}
 
 @media(max-width:900px){
  nav ul{display:none}.mb{display:block}
@@ -387,8 +391,9 @@ nav{padding-top:12px;padding-bottom:12px}
 .fb-email{display:block;width:100%;height:40px;margin-top:8px;padding:0 12px;border:0;border-radius:12px;background:var(--s1);color:var(--fg);font:400 16px inherit;font-family:inherit}
 .fb-email::placeholder{color:var(--mut)}
 @media(min-width:640px){.fb-email{font-size:14px}}
-.fb-send{display:block;width:100%;height:40px;margin:12px 0 2px;border:0;border-radius:12px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:500;cursor:pointer;transition:opacity .15s}
-.fb-send:hover{opacity:.85}
+.fb-send{display:block;width:100%;margin:14px 4px 6px;width:calc(100% - 8px);padding:.6em 1.3em;font-family:inherit;line-height:normal;background:var(--ac);color:#000;font-size:18px;font-weight:900;border:3px solid #000;border-radius:.4em;box-shadow:.1em .1em #000;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.fb-send:hover:not(:disabled){transform:translate(-.05em,-.05em);box-shadow:.15em .15em #000}
+.fb-send:active:not(:disabled){transform:translate(.05em,.05em);box-shadow:.05em .05em #000}
 @keyframes fb-fade{from{opacity:0}}
 @keyframes fb-rise{from{opacity:0;transform:translateY(10px) scale(.97)}}
 @keyframes fb-pop{from{opacity:0;transform:translateY(4px);filter:blur(2px)}}
@@ -486,7 +491,7 @@ nav{padding-top:12px;padding-bottom:12px}
 (function(){
 var r=document.getElementById("idc"),cv=r.querySelector("canvas"),x=cv.getContext("2d"),card=r.querySelector(".c"),inner=r.querySelector(".f"),z=0;
 var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var W=0,H=0,cw,sw,R,low,arm,P,K,A,B,iB,iT,iC,tex,spin=0,sv=0,target=0,drag=null,seen=true,t=0;
+var W=0,H=0,cw,sw,R,low,arm,P,K,A,B,iB,iT,iC,tex,spin=Math.PI,sv=0,target=Math.PI,drag=null,seen=true,t=0;
 function add(px,py,w){P.push({x:px,y:py,a:px,b:py,w:w});return P.length-1}
 function strand(f,to,n,slack){var a=P[f],b=P[to],rest=Math.hypot(b.x-a.x,b.y-a.y)*slack/n,ids=[f];for(var i=1;i<n;i++)ids.push(add(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,1));ids.push(to);for(i=0;i<n;i++)K.push([ids[i],ids[i+1],rest]);return{ids:ids,rest:rest}}
 function mandala(g,cx,cy,r){g.save();g.translate(cx,cy);g.lineWidth=Math.max(.8,r*.018);
@@ -660,12 +665,15 @@ var last=performance.now(),acc=0;
   </div>
   <p id="cf-msg" role="status"></p>
  </form>
- <footer class="ft">
+ <div class="fbk">
+  <p>Loved the work? Tell me what you think.</p>
+  <button type="button" class="uv-btn" id="fb-open" aria-haspopup="dialog" aria-expanded="false">Drop a quick feedback</button>
+ </div>
+</section>
+<footer class="ft">
   <div class="soc"><a class="ul" href="https://github.com/Nexus-u18" target="_blank" rel="noopener">GitHub</a><a class="ul" href="https://www.linkedin.com/in/" id="li2" target="_blank" rel="noopener">LinkedIn</a><a class="ul" href="https://www.instagram.com/not_so._lenin?dmpr=MWE2Zm5tNzJvdGg0aw==" target="_blank" rel="noopener">Instagram</a></div>
   <span>© 2026 Lenin Kamboj</span>
-  <button type="button" class="uv-btn" id="fb-open" aria-haspopup="dialog" aria-expanded="false">Loved the work? Drop a quick feedback</button>
- </footer>
-</section>
+</footer>
 </main>
 
 <!-- Handwriting generated with Tegaki 1.1.0 (Italianno) -->
@@ -1859,8 +1867,11 @@ paint(root.classList.contains("dark"));
    The cassette's three knobs (volume, bass, treble) use it too, per detent. Not the slingshot, which has its own sounds. */
 (function(){
 var LEN=.088,PITCH=330,ac,last=0;
-function hush(){
- var now=performance.now();if(now-last<60)return;last=now;
+/* light haptic: a tick that fades with the falling note (Android/Chrome; iOS Safari has no vibration API) */
+function buzz(){try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&!matchMedia("(prefers-reduced-motion:reduce)").matches)navigator.vibrate([9,26,5])}catch(e){}}
+window.buzz=buzz;
+function hush(haptic){
+ var now=performance.now();if(now-last<60)return;last=now;if(haptic===true)buzz();
  var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
  if(!ac)ac=new C();if(ac.state==="suspended")ac.resume();
  var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
@@ -1910,13 +1921,13 @@ function make(track,out,vert){
   if(!reduce){
    var push=(1-Math.exp(-speed/900))*(WAKE/60),lo=Math.min(a,b),hi=Math.max(a,b);
    for(var i=lo;i<=hi;i++)energy[i]=Math.max(energy[i],push);loop()}
-  if(b!==st.lastBar){st.lastBar=b;if(window.hush)window.hush()}
+  if(b!==st.lastBar){st.lastBar=b;if(window.hush)window.hush(true)}
   value=Math.round(f*100);apply(true)}
  function pos(e){return vert?e.clientY:e.clientX}
  function frac(v){var r=track.getBoundingClientRect();return vert?1-(v-r.top)/r.height:(v-r.left)/r.width}
  track.addEventListener("pointerdown",function(e){
   try{track.setPointerCapture(e.pointerId)}catch(x){}
-  st.down=true;st.lastX=pos(e);st.lastT=performance.now();st.speed=0;if(window.hush)window.hush();to(frac(pos(e)),0)});
+  st.down=true;st.lastX=pos(e);st.lastT=performance.now();st.speed=0;if(window.hush)window.hush(true);to(frac(pos(e)),0)});
  track.addEventListener("pointermove",function(e){
   if(!st.down)return;
   var now=performance.now(),dt=Math.max(.008,(now-st.lastT)/1000),v=Math.abs(pos(e)-st.lastX)/dt;
@@ -1928,7 +1939,7 @@ function make(track,out,vert){
   if(e.key==="ArrowRight"||e.key==="ArrowUp")next=value+step;
   if(e.key==="ArrowLeft"||e.key==="ArrowDown")next=value-step;
   if(e.key==="Home")next=0;if(e.key==="End")next=100;
-  if(next===null)return;e.preventDefault();if(window.hush)window.hush();to(clamp(next,0,100)/100,600)});
+  if(next===null)return;e.preventDefault();if(window.hush)window.hush(true);to(clamp(next,0,100)/100,600)});
  inst.push({render:render})}
 
 [["brt","brv",false],["brt3","brv3",true]].forEach(function(p){
@@ -2477,7 +2488,7 @@ audio.addEventListener("play",function(){graph();if(ctx)ctx.resume()});
 function makeBuffer(duration,decay){var len=Math.floor(ctx.sampleRate*duration),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-(i/ctx.sampleRate)/decay);return buf}
 function click(stop,pitch){
  /* same "Hush" note as the brightness bars (the page-wide sound), at every detent and at the end stops */
- if(!clicks)return;if(window.hush){window.hush();return}
+ if(!clicks)return;if(window.hush){window.hush(true);return}
  if(!context())return;var now=ctx.currentTime;if(!stop&&now-last<.016)return;last=now;
  noise=noise||makeBuffer(.018,.0016);thud=thud||makeBuffer(.05,.006);
  var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
@@ -2508,11 +2519,11 @@ Array.prototype.forEach.call(document.querySelectorAll(".kn"),function(el){
   leds.forEach(function(x){var q=x[1],on=bi?(q>=mid&&q<=idx)||(q<=mid&&q>=idx):q<=idx;x[0].classList.toggle("on",on);x[0].classList.toggle("head",on&&q===idx&&idx!==origin)});
   val[key]=v;apply();
  }
- function set(i){i=Math.max(0,Math.min(n,i));if(i===idx)return false;idx=i;show();click(false,i/n);if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(4);return true}
+ function set(i){i=Math.max(0,Math.min(n,i));if(i===idx)return false;idx=i;show();click(false,i/n);if(!clicks&&window.buzz)window.buzz();return true}
  function stepBy(d){graph();if(set(idx+d))settle();else{click(true);vel=reduce?0:Math.sign(d)*3;settle()}}
  var drag=null;
  function pointer(e){var b=dial.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;return{a:Math.atan2(y,x)*180/Math.PI,r:Math.hypot(x,y)}}
- dial.addEventListener("pointerdown",function(e){if(e.button)return;e.preventDefault();graph();context();cancelAnimationFrame(frame);vel=0;if(clicks&&window.hush)window.hush();dial.setPointerCapture(e.pointerId);dial.focus({preventScroll:true});drag={last:pointer(e).a,raw:at(idx)}});
+ dial.addEventListener("pointerdown",function(e){if(e.button)return;e.preventDefault();graph();context();cancelAnimationFrame(frame);vel=0;if(clicks&&window.hush)window.hush(true);else if(window.buzz)window.buzz();dial.setPointerCapture(e.pointerId);dial.focus({preventScroll:true});drag={last:pointer(e).a,raw:at(idx)}});
  dial.addEventListener("pointermove",function(e){if(!drag)return;var q=pointer(e);if(q.r<size*.12)return;
   var d=((q.a-drag.last+540)%360)-180;drag.last=q.a;var past=Math.abs(drag.raw)>135;drag.raw=Math.max(-171,Math.min(171,drag.raw+d));
   if(!past&&Math.abs(drag.raw)>135)click(true);
